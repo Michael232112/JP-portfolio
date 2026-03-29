@@ -10,6 +10,7 @@ interface Particle {
   fadeDelay: number;
   fadeStart: number;
   fadingOut: boolean;
+  height: number;
 }
 
 export default function ParticleBackground() {
@@ -37,6 +38,7 @@ export default function ParticleBackground() {
       fadeDelay: Math.random() * 600 + 100,
       fadeStart: Date.now() + Math.random() * 600 + 100,
       fadingOut: false,
+      height: Math.random() * 1.5 + 0.5,
     });
 
     const resetParticle = (p: Particle) => {
@@ -47,10 +49,14 @@ export default function ParticleBackground() {
       p.fadeDelay = Math.random() * 600 + 100;
       p.fadeStart = Date.now() + p.fadeDelay;
       p.fadingOut = false;
+      p.height = Math.random() * 1.5 + 0.5;
     };
 
     const init = () => {
-      const count = Math.floor((canvas.width * canvas.height) / 10000);
+      const count = Math.min(
+        Math.floor((canvas.width * canvas.height) / 25000),
+        80
+      );
       particles = Array.from({ length: count }, makeParticle);
     };
 
@@ -65,7 +71,7 @@ export default function ParticleBackground() {
           if (p.opacity <= 0) resetParticle(p);
         }
         ctx.fillStyle = `rgba(255, 255, 255, ${p.opacity})`;
-        ctx.fillRect(p.x, p.y, 0.8, Math.random() * 1.5 + 0.5);
+        ctx.fillRect(p.x, p.y, 0.8, p.height);
       }
       animationId = requestAnimationFrame(draw);
     };

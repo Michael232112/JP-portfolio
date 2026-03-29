@@ -12,20 +12,15 @@ interface VideoCardProps {
 }
 
 export default function VideoCard({ youtubeId, title, client }: VideoCardProps) {
-  const [isHovered, setIsHovered] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const thumbnailUrl = `https://img.youtube.com/vi/${youtubeId}/0.jpg`;
 
   return (
     <>
-      <motion.div
-        className="relative group cursor-pointer overflow-hidden rounded-xl bg-white/[0.02] border border-white/[0.06] aspect-[9/16]"
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
+      <div
+        className="relative group cursor-pointer overflow-hidden rounded-xl bg-white/[0.02] border border-white/[0.06] aspect-[9/16] hover:scale-[1.02] transition-transform duration-300"
         onClick={() => setIsModalOpen(true)}
-        whileHover={{ scale: 1.02 }}
-        transition={{ duration: 0.3 }}
       >
         <Image
           src={thumbnailUrl}
@@ -33,6 +28,7 @@ export default function VideoCard({ youtubeId, title, client }: VideoCardProps) 
           fill
           className="object-cover"
           unoptimized
+          loading="lazy"
         />
 
         {/* Overlay */}
@@ -40,17 +36,9 @@ export default function VideoCard({ youtubeId, title, client }: VideoCardProps) 
 
         {/* Play icon */}
         <div className="absolute inset-0 flex items-center justify-center">
-          <motion.div
-            className="w-14 h-14 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center"
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{
-              opacity: isHovered ? 0 : 1,
-              scale: isHovered ? 0.8 : 1,
-            }}
-            transition={{ duration: 0.3 }}
-          >
+          <div className="w-14 h-14 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center group-hover:opacity-0 transition-opacity duration-300">
             <Play className="w-6 h-6 text-white ml-0.5" fill="white" />
-          </motion.div>
+          </div>
         </div>
 
         {/* Info */}
@@ -60,12 +48,9 @@ export default function VideoCard({ youtubeId, title, client }: VideoCardProps) 
           </p>
           <p className="text-sm text-white font-medium">{title}</p>
         </div>
+      </div>
 
-        {/* Corner glow */}
-        <div className="absolute -top-20 -right-20 w-40 h-40 bg-white/5 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-      </motion.div>
-
-      {/* Modal */}
+      {/* Modal — iframe only loads here on click */}
       <AnimatePresence>
         {isModalOpen && (
           <motion.div

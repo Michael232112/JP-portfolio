@@ -31,12 +31,11 @@ export default function ScrollReveal({
       ref={ref}
       initial={{
         opacity: 0,
-        filter: "blur(8px)",
         ...directionMap[direction],
       }}
       animate={
         isInView
-          ? { opacity: 1, x: 0, y: 0, filter: "blur(0px)" }
+          ? { opacity: 1, x: 0, y: 0 }
           : undefined
       }
       transition={{
