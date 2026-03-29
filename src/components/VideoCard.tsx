@@ -1,51 +1,38 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Play, X } from "lucide-react";
+import Image from "next/image";
 
 interface VideoCardProps {
-  src: string;
+  youtubeId: string;
   title: string;
   client: string;
 }
 
-export default function VideoCard({ src, title, client }: VideoCardProps) {
+export default function VideoCard({ youtubeId, title, client }: VideoCardProps) {
   const [isHovered, setIsHovered] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
 
-  const handleMouseEnter = () => {
-    setIsHovered(true);
-    videoRef.current?.play();
-  };
-
-  const handleMouseLeave = () => {
-    setIsHovered(false);
-    if (videoRef.current) {
-      videoRef.current.pause();
-      videoRef.current.currentTime = 0;
-    }
-  };
+  const thumbnailUrl = `https://img.youtube.com/vi/${youtubeId}/0.jpg`;
 
   return (
     <>
       <motion.div
         className="relative group cursor-pointer overflow-hidden rounded-xl bg-white/[0.02] border border-white/[0.06] aspect-[9/16]"
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
         onClick={() => setIsModalOpen(true)}
         whileHover={{ scale: 1.02 }}
         transition={{ duration: 0.3 }}
       >
-        <video
-          ref={videoRef}
-          src={src}
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          className="absolute inset-0 w-full h-full object-cover"
+        <Image
+          src={thumbnailUrl}
+          alt={title}
+          fill
+          className="object-cover"
+          unoptimized
         />
 
         {/* Overlay */}
@@ -102,13 +89,15 @@ export default function VideoCard({ src, title, client }: VideoCardProps) {
               >
                 <X className="w-5 h-5 text-white" />
               </button>
-              <video
-                src={src}
-                controls
-                autoPlay
-                className="w-full rounded-xl"
-                style={{ maxHeight: "85vh" }}
-              />
+              <div className="relative w-full aspect-[9/16] rounded-xl overflow-hidden">
+                <iframe
+                  src={`https://www.youtube.com/embed/${youtubeId}?autoplay=1&loop=1&playlist=${youtubeId}`}
+                  title={title}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  className="absolute inset-0 w-full h-full"
+                />
+              </div>
               <div className="mt-3">
                 <p className="text-xs text-white/50 uppercase tracking-wider">
                   {client}

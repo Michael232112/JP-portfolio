@@ -17,36 +17,15 @@ import InfiniteMarquee from "@/components/InfiniteMarquee";
 import VideoCard from "@/components/VideoCard";
 
 const videos = [
-  {
-    src: "/videos/bpc-c2.mp4",
-    title: "Performance Ad Creative",
-    client: "BPC",
-  },
-  {
-    src: "/videos/bpc-c3.mp4",
-    title: "Product Showcase Ad",
-    client: "BPC",
-  },
-  {
-    src: "/videos/bublishing-lemon.mp4",
-    title: "MVSL Style — Lemon or Lime",
-    client: "Bublishing",
-  },
-  {
-    src: "/videos/bublishing-potato.mp4",
-    title: "Sweet Potato vs Normal Potato",
-    client: "Bublishing",
-  },
-  {
-    src: "/videos/yumi-korea.mp4",
-    title: "Korea Knew",
-    client: "YUMI",
-  },
-  {
-    src: "/videos/yumi-franky.mp4",
-    title: "Gut Skin Secret — Dr. Franky",
-    client: "YUMI",
-  },
+  { youtubeId: "l-AJdS4G8cg", title: "Ad Creative 1", client: "BPC" },
+  { youtubeId: "fcZpp7kivs4", title: "Ad Creative 2", client: "BPC" },
+  { youtubeId: "bjoJsSqCv60", title: "Ad Creative 3", client: "BPC" },
+  { youtubeId: "zIYC8ZhBzkc", title: "Ad Creative 1", client: "Natural Healing Handbook" },
+  { youtubeId: "U9YPGy2D958", title: "Ad Creative 2", client: "Natural Healing Handbook" },
+  { youtubeId: "4ww2WEVnRAY", title: "Ad Creative 3", client: "Natural Healing Handbook" },
+  { youtubeId: "kfrxJc4kzYU", title: "Ad Creative 1", client: "YUMI" },
+  { youtubeId: "cdd-9RFIaXY", title: "Ad Creative 2", client: "YUMI" },
+  { youtubeId: "CKjZFPPzPto", title: "Ad Creative 3", client: "YUMI" },
 ];
 
 const stats = [
@@ -258,7 +237,7 @@ export default function Home() {
 
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
             {videos.map((video, i) => (
-              <ScrollReveal key={video.src} delay={0.08 * (i + 1)}>
+              <ScrollReveal key={video.youtubeId} delay={0.08 * (i + 1)}>
                 <VideoCard {...video} />
               </ScrollReveal>
             ))}
